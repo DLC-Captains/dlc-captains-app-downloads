@@ -36,6 +36,7 @@ jobs:
         with:
           repository: dlc-hunger-riders-live/dlc-rider-app
           ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.SOURCE_REPO_READ_TOKEN }}
           path: rider-app
 
       - name: Set up Java
