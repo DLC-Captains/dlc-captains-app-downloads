@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: GitHub release tag to update
+        description: GitHub release tag to create
         required: true
-        default: v1.0.0
+        default: v1.0.9
       source_ref:
-        description: Branch or tag in dlc-rider-app to build
+        description: Branch or tag in the DLC Captains rider app to build
         required: true
         default: feature/rider-app-enhancements
 
@@ -25,16 +25,18 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SOURCE_TOKEN: ${{ secrets.SOURCE_REPO_READ_TOKEN }}
         run: |
           test -n "$KEYSTORE_B64" || (echo "Missing ANDROID_RELEASE_KEYSTORE_BASE64" && exit 1)
           test -n "$KEYSTORE_PASSWORD" || (echo "Missing ANDROID_KEYSTORE_PASSWORD" && exit 1)
           test -n "$KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS" && exit 1)
           test -n "$KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD" && exit 1)
+          test -n "$SOURCE_TOKEN" || (echo "Missing SOURCE_REPO_READ_TOKEN: add a fine-grained token with Contents: Read access to DLC-Captains/dlc-captains-rider-app" && exit 1)
 
       - name: Checkout rider app source
         uses: actions/checkout@v4
         with:
-          repository: dlc-hunger-riders-live/dlc-rider-app
+          repository: DLC-Captains/dlc-captains-rider-app
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_REPO_READ_TOKEN }}
           path: rider-app
@@ -67,10 +69,11 @@ jobs:
           storeFile=upload-keystore.jks
           EOF
 
-      - name: Build release APK
+      - name: Build and verify signed release APK
         working-directory: rider-app
         run: |
           flutter pub get
+          flutter analyze
           flutter build apk --release
           APK="build/app/outputs/flutter-apk/app-release.apk"
           test -s "$APK"
@@ -78,23 +81,20 @@ jobs:
           "$APKSIGNER" verify --verbose --print-certs "$APK"
           sha256sum "$APK"
 
-      - name: Upload APK to GitHub Release as draft
+      - name: Publish signed APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          repository: dlc-hunger-riders-live/dlc-rider-app-downloads
           token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ inputs.tag_name }}
-          name: DLC Hunger Riders Android App ${{ inputs.tag_name }}
-          draft: true
+          name: DLC Captains Android App ${{ inputs.tag_name }}
+          draft: false
           prerelease: false
           overwrite_files: true
           fail_on_unmatched_files: true
           files: rider-app/build/app/outputs/flutter-apk/app-release.apk
           body: |
-            ## DLC Hunger Riders — Android App
+            ## DLC Captains — Android App
 
-            Official Android application for DLC Hunger Riders.
+            Official DLC Captains rider application.
 
-            Download the APK below and install it on your Android device.
-
-            **Installation:** Download the APK, open it on your phone, and follow the installation instructions.
+            Download DLC-Riders.apk and install it on your Android device.
