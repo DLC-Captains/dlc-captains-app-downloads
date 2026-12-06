@@ -1,4 +1,5 @@
 name: Build and publish DLC Riders APK
+# Signed Android release build from the latest approved rider-app feature branch.
 
 on:
   workflow_dispatch:
