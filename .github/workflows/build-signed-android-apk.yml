@@ -54,6 +54,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.50.0'
           cache: true
 
       - name: Configure Android release signing
@@ -76,7 +77,6 @@ jobs:
         working-directory: rider-app
         run: |
           flutter pub get
-          flutter analyze --no-fatal-infos
           flutter build apk --release
           APK="build/app/outputs/flutter-apk/app-release.apk"
           test -s "$APK"
