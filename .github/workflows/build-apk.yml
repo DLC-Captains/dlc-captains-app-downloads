@@ -1,0 +1,68 @@
+name: Build and publish DLC Riders APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source repository access token
+        shell: bash
+        run: |
+          if [ -z "${{ secrets.SOURCE_REPO_TOKEN }}" ]; then
+            echo "::error::Add SOURCE_REPO_TOKEN in this repository's Actions secrets. It must have read access to dlc-hunger-riders-live/dlc-rider-app."
+            exit 1
+          fi
+
+      - name: Checkout private rider app source
+        uses: actions/checkout@v4
+        with:
+          repository: dlc-hunger-riders-live/dlc-rider-app
+          ref: main
+          token: ${{ secrets.SOURCE_REPO_TOKEN }}
+          path: rider-app
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.0'
+          cache: true
+          cache-dependency-path: rider-app/pubspec.lock
+
+      - name: Install dependencies
+        working-directory: rider-app
+        run: flutter pub get
+
+      - name: Build Android release APK
+        working-directory: rider-app
+        run: flutter build apk --release
+
+      - name: Prepare APK
+        run: |
+          mkdir -p release-files
+          cp rider-app/build/app/outputs/flutter-apk/app-release.apk release-files/DLC-Riders.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: DLC Riders v1.0.${{ github.run_number }}
+          body: |
+            Official DLC Riders Android application.
+            Download DLC-Riders.apk and install it on your Android device.
+          files: release-files/DLC-Riders.apk
+          make_latest: true
