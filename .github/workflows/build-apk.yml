@@ -30,8 +30,8 @@ jobs:
       - name: Checkout private rider app source
         uses: actions/checkout@v4
         with:
-          repository: dlc-hunger-riders-live/dlc-rider-app
-          ref: feature/rider-app-enhancements
+          repository: DLC-Captains/dlc-captains-rider-app
+          ref: main
           token: ${{ secrets.SOURCE_REPO_TOKEN }}
           path: rider-app
 
