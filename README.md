@@ -1,2 +1,13 @@
-# dlc-rider-app-downloads
-Official DLC Riders Android App Downloads
+# DLC Riders — Official Android Downloads
+
+Download the latest Android installer from the **Releases** page:
+
+https://github.com/dlc-hunger-riders-live/dlc-rider-app-downloads/releases/latest
+
+The APK is published automatically after the build workflow completes successfully.
+
+## Maintainer setup
+
+The app source repository is private. Add a GitHub Actions repository secret named `SOURCE_REPO_TOKEN` to this downloads repository. The token must have read-only Contents access to `dlc-hunger-riders-live/dlc-rider-app`.
+
+Then open **Actions → Build and publish DLC Riders APK → Run workflow**. After the run succeeds, the APK will appear in Releases as `DLC-Riders.apk`.
