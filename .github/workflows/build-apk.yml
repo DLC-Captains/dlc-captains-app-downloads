@@ -1,5 +1,5 @@
 name: Build and publish DLC Riders APK
-# Signed Android release build from the latest approved rider-app feature branch.
+# Signed Android release build from the current DLC-Captains rider-app main branch.
 
 on:
   push:
@@ -108,3 +108,5 @@ jobs:
             Download DLC-Riders.apk and install it on your Android device.
           files: release-files/DLC-Riders.apk
           make_latest: true
+
+# Rebuild after adding the announcements inbox and iOS push support.
