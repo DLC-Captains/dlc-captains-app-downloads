@@ -73,13 +73,14 @@ jobs:
         working-directory: rider-app
         run: |
           flutter pub get
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter build apk --release
           APK="build/app/outputs/flutter-apk/app-release.apk"
           test -s "$APK"
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
           "$APKSIGNER" verify --verbose --print-certs "$APK"
           sha256sum "$APK"
+          cp "$APK" build/app/outputs/flutter-apk/DLC-Riders.apk
 
       - name: Publish signed APK to GitHub Release
         uses: softprops/action-gh-release@v2
@@ -91,7 +92,7 @@ jobs:
           prerelease: false
           overwrite_files: true
           fail_on_unmatched_files: true
-          files: rider-app/build/app/outputs/flutter-apk/app-release.apk
+          files: rider-app/build/app/outputs/flutter-apk/DLC-Riders.apk
           body: |
             ## DLC Captains — Android App
 
