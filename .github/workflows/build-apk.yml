@@ -1,5 +1,5 @@
 name: Build and publish DLC Riders APK
-# Signed Android release build from the current DLC-Captains rider-app main branch.
+# Signed Android release build from the approved DLC-Captains rider-app feature branch.
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: DLC-Captains/dlc-captains-rider-app
-          ref: main
+          ref: feature/rider-app-enhancements
           token: ${{ secrets.SOURCE_REPO_TOKEN }}
           path: rider-app
 
