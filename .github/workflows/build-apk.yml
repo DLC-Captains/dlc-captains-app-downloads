@@ -1,4 +1,4 @@
-name: Build and publish DLC Riders APK
+name: Build and publish DLC Captains APK
 # Signed Android release build from the approved DLC-Captains rider-app feature branch.
 
 on:
@@ -95,17 +95,17 @@ jobs:
       - name: Prepare APK
         run: |
           mkdir -p release-files
-          cp rider-app/build/app/outputs/flutter-apk/app-release.apk release-files/DLC-Riders.apk
+          cp rider-app/build/app/outputs/flutter-apk/app-release.apk release-files/DLC-Captains.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: DLC Riders v1.0.${{ github.run_number }}
+          name: DLC Captains v1.0.${{ github.run_number }}
           body: |
-            Official DLC Riders Android application.
-            Download DLC-Riders.apk and install it on your Android device.
-          files: release-files/DLC-Riders.apk
+            Official DLC Captains Android application.
+            Download DLC-Captains.apk and install it on your Android device.
+          files: release-files/DLC-Captains.apk
           make_latest: true
 
 # Rebuild after adding the announcements inbox and iOS push support.
