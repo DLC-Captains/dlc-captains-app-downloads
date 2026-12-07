@@ -11,3 +11,5 @@ The APK is published automatically after the build workflow completes successful
 The app source repository is private. Add a GitHub Actions repository secret named `SOURCE_REPO_TOKEN` to this downloads repository. The token must have read-only Contents access to `dlc-hunger-riders-live/dlc-rider-app`.
 
 Then open **Actions → Build and publish DLC Riders APK → Run workflow**. After the run succeeds, the APK will appear in Releases as `DLC-Riders.apk`.
+
+<!-- Release build trigger: rider app v1.0.26. -->
