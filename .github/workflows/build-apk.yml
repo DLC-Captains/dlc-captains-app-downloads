@@ -111,3 +111,4 @@ jobs:
 # Rebuild after adding the announcements inbox and iOS push support.
 
 # Build source preserves approved branding and rebuilds the shift zones, overlap protection, future-time validation and GPS status improvements.
+# Rebuild includes Platform profile field, Rider ID profile display and persistent shift date labels.
